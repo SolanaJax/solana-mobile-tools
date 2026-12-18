@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solana Mobile Tools</title>
+    <link rel="icon" href="media/seeker-genesis.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <h1>Solana Mobile Tools</h1>
+      <p>Live counts, dupe checks and wallet checks for Solana Mobile tokens.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Live counts</h2>
+        <div id="counts" class="cards"></div>
+      </section>
+
+      <section>
+        <h2>Wallet check</h2>
+        <form id="wallet-form" class="row">
+          <input
+            id="wallet"
+            aria-label="Wallet address"
+            placeholder="Wallet address"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button>Check</button>
+        </form>
+        <p id="wallet-status" class="status" role="status"></p>
+        <div id="wallet-result"></div>
+      </section>
+
+      <section>
+        <h2>Dupe checker</h2>
+        <p class="hint">Wallets that hold more than one of a token.</p>
+        <form id="dupes-form" class="row">
+          <select id="dupe-token" aria-label="Token to check"></select>
+          <input
+            id="dupe-address"
+            aria-label="Collection address"
+            placeholder="Collection address"
+            autocomplete="off"
+            spellcheck="false"
+            hidden
+          >
+          <button>Find dupes</button>
+        </form>
+        <p id="dupes-status" class="status" role="status"></p>
+        <div id="dupes-actions" class="row" hidden>
+          <button id="copy-dupes" type="button">Copy addresses</button>
+          <button id="csv-dupes" type="button">Download CSV</button>
+          <button id="json-dupes" type="button">Download JSON</button>
+        </div>
+        <div id="dupes-result"></div>
+      </section>
+
+      <details id="settings">
+        <summary>Settings</summary>
+        <p class="hint">
+          Lookups go through Helius. Get a free API key at helius.dev and paste it here. It is
+          saved in this browser only.
+        </p>
+        <form id="key-form" class="row">
+          <input
+            id="key"
+            aria-label="Helius API key"
+            placeholder="Helius API key"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button>Save</button>
+          <button id="key-reset" type="button">Reset</button>
+        </form>
+        <p id="key-current" class="status" role="status"></p>
+      </details>
+    </main>
+
+    <footer>
+      Made by <a href="https://x.com/SolanaJax" target="_blank" rel="noopener">Solana Jax</a>
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
